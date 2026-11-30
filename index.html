@@ -344,12 +344,22 @@
 
     </main>
 
-    <!-- Email Footer -->
-    <footer class="pt-6 border-t border-mono-border flex items-center justify-start text-xs text-mono-muted">
+    <!-- Footer with Email & Live View Counter -->
+    <footer class="pt-6 border-t border-mono-border flex items-center justify-between gap-4 text-xs text-mono-muted">
       <a href="mailto:hello@ahmedlabs.xyz" class="inline-flex items-center gap-2 hover:text-white transition-colors">
         <span class="w-1.5 h-1.5 rotate-45 bg-white inline-block"></span>
         <span>hello@ahmedlabs.xyz</span>
       </a>
+
+      <!-- Live View Counter -->
+      <div class="inline-flex items-center gap-2 text-mono-dim select-none" title="Total page views">
+        <svg class="w-3.5 h-3.5 text-neutral-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+          <circle cx="12" cy="12" r="3" />
+        </svg>
+        <span id="view-count" class="tabular-nums font-medium text-neutral-300">1,492</span>
+        <span>views</span>
+      </div>
     </footer>
 
   </div>
@@ -369,6 +379,9 @@
     const CONFIG = {
       discordUserId: "472580848089169931",
       timeZone: "America/New_York",
+      counterNamespace: "ayaana4588-netizen-portfolio",
+      counterKey: "views",
+      baseViews: 1492,
       bioText: `Hey, I'm Ayaan! I'm a ${getWholeAge()}-year-old developer born on February 10, 2012. I spend most of my time building websites, self-hosting custom Discord bots, and running communities like Greenville Roleplay Operation. Whether I'm messing around with automation, cloud DNS, or random hardware projects, I just like building cool stuff that actually works.`
     };
 
@@ -528,7 +541,33 @@
     setInterval(fetchDiscordPresence, 15000);
 
     /* =========================================================================
-       6. ANIMATED MONOCHROME RIBBON WAVE BACKGROUND (Black & White Silk)
+       6. LIVE VIEW COUNTER (Starts at 1,492 + increments once per session)
+       ========================================================================= */
+    async function updateViewCounter() {
+      const countEl = document.getElementById('view-count');
+      const baseUrl = `https://api.counterapi.dev/v1/${CONFIG.counterNamespace}/${CONFIG.counterKey}`;
+      const alreadyCounted = sessionStorage.getItem('ayaan_site_viewed');
+
+      try {
+        const endpoint = alreadyCounted ? baseUrl : `${baseUrl}/up`;
+        const res = await fetch(endpoint);
+        const data = await res.json();
+
+        if (typeof data.count === 'number') {
+          const totalViews = CONFIG.baseViews + data.count;
+          countEl.textContent = totalViews.toLocaleString();
+          if (!alreadyCounted) {
+            sessionStorage.setItem('ayaan_site_viewed', 'true');
+          }
+        }
+      } catch (err) {
+        countEl.textContent = CONFIG.baseViews.toLocaleString();
+      }
+    }
+    updateViewCounter();
+
+    /* =========================================================================
+       7. ANIMATED MONOCHROME RIBBON WAVE BACKGROUND (Black & White Silk)
        ========================================================================= */
     const canvas = document.getElementById('wave-canvas');
     const ctx = canvas.getContext('2d');
