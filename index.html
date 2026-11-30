@@ -51,7 +51,7 @@
       min-height: 100vh;
     }
 
-    /* Subtle Ralph Lauren Crest / Pinstripe Glow */
+    /* Subtle Ralph Lauren Crest / Midnight Glow */
     .heritage-glow {
       background: radial-gradient(circle at 80% 15%, rgba(197, 160, 89, 0.08) 0%, transparent 45%),
                   radial-gradient(circle at 15% 85%, rgba(139, 30, 36, 0.09) 0%, transparent 45%),
@@ -165,7 +165,7 @@
 
         <!-- Intro Subtitle -->
         <p class="text-sm sm:text-base text-rl-muted leading-relaxed max-w-2xl">
-          Get to know more about me, the communities I lead, and the systems I build. From custom Discord infrastructure and automation to web architecture and hardware tinkering, take a look around.
+          Get to know more about me, the communities I lead, and the systems I build. From custom Discord infrastructure and automation to web projects and hardware tinkering, take a look around.
         </p>
 
         <!-- Hero Headline -->
@@ -208,7 +208,7 @@
                    alt="Discord Avatar"
                    class="w-12 h-12 rounded-xl object-cover border border-rl-gold/30" />
               <span id="discord-status-dot"
-                    class="absolute -bottom-1 -right-1 w-3.5 h-3.5 rounded-full bg-emerald-500 border-2 border-rl-navy"></span>
+                    class="absolute -bottom-1 -right-1 w-3.5 h-3.5 rounded-full bg-slate-500 border-2 border-rl-navy"></span>
             </div>
 
             <!-- User Info & Activity -->
@@ -220,9 +220,9 @@
                 </span>
               </div>
               <p id="discord-status-text" class="text-xs text-rl-muted truncate mt-0.5">
-                Online &bull; Building systems
+                Syncing status...
               </p>
-              <p id="discord-activity" class="text-[11px] text-rl-goldLight/80 truncate mt-0.5">
+              <p id="discord-activity" class="text-[11px] text-rl-goldLight/85 truncate mt-0.5">
                 Greenville Roleplay Operation
               </p>
             </div>
@@ -251,7 +251,6 @@
 
         <!-- Featured Spotlight Card: Greenville Roleplay Operation -->
         <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-rl-card via-rl-navy to-[#070d19] border border-rl-gold/40 p-5 sm:p-6 shadow-[0_12px_40px_rgba(0,0,0,0.5)]">
-          <!-- Subtle Crimson & Gold Corner Accent -->
           <div class="absolute top-0 right-0 w-40 h-40 bg-rl-crimson/15 blur-3xl pointer-events-none"></div>
 
           <div class="relative flex flex-col sm:flex-row sm:items-center justify-between gap-5">
@@ -287,7 +286,7 @@
           </div>
         </div>
 
-        <!-- Categorized Highlights Grid (Matching the reference layout) -->
+        <!-- Categorized Highlights Grid -->
         <div class="divide-y divide-rl-border/60 border-t border-b border-rl-border/60">
 
           <!-- Row 1: Bot Infrastructure -->
@@ -372,13 +371,12 @@
   <!-- Interactive Scripts -->
   <script>
     /* =========================================================================
-       1. CONFIGURATION (Customize your Discord ID & Bio here)
+       1. CONFIGURATION
        ========================================================================= */
     const CONFIG = {
-      // Optional: Put your Discord User ID here & join discord.gg/lanyard for live status
-      discordUserId: "", 
+      discordUserId: "472580848089169931",
       timeZone: "America/New_York",
-      bioText: "Hey, I'm Ayaan! I specialize in building modern web experiences, self-hosting custom Discord bots, and managing communities like Greenville Roleplay Operation. From automation pipelines and cloud DNS to hardware tinkering, I enjoy turning ideas into reliable systems."
+      bioText: "Hey, I'm Ayaan! I spend most of my time building websites, self-hosting custom Discord bots, and running communities like Greenville Roleplay Operation. Whether I'm messing around with automation, cloud DNS, or random hardware projects, I just like building cool stuff that actually works."
     };
 
     /* =========================================================================
@@ -423,7 +421,6 @@
     function updateNewYorkClock() {
       const now = new Date();
 
-      // Format exact time in America/New_York
       const formatter = new Intl.DateTimeFormat('en-US', {
         timeZone: CONFIG.timeZone,
         hour: 'numeric',
@@ -432,7 +429,6 @@
       });
       document.getElementById('ny-time').textContent = formatter.format(now).toLowerCase();
 
-      // Calculate difference between visitor's local time and America/New_York
       const nyDate = new Date(now.toLocaleString('en-US', { timeZone: CONFIG.timeZone }));
       const localDate = new Date(now.toLocaleString('en-US'));
       const diffHours = Math.round((nyDate - localDate) / (1000 * 60 * 60));
@@ -467,7 +463,7 @@
     runTypewriter();
 
     /* =========================================================================
-       5. OPTIONAL LIVE DISCORD PRESENCE VIA LANYARD API
+       5. LIVE DISCORD PRESENCE VIA LANYARD API (Auto-refreshes every 15s)
        ========================================================================= */
     async function fetchDiscordPresence() {
       if (!CONFIG.discordUserId) return;
@@ -479,38 +475,57 @@
         const data = json.data;
         const user = data.discord_user;
 
+        // 1. Avatar (supports animated GIFs if Nitro is active)
         if (user.avatar) {
+          const ext = user.avatar.startsWith('a_') ? 'gif' : 'png';
           document.getElementById('discord-avatar').src =
-            `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.png?size=128`;
+            `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.${ext}?size=128`;
         }
+
+        // 2. Display Name
         document.getElementById('discord-username').textContent = user.global_name || user.username;
 
+        // 3. Status Dot & Label
         const statusColors = {
           online: 'bg-emerald-500',
           idle: 'bg-amber-400',
           dnd: 'bg-rose-500',
           offline: 'bg-slate-500'
         };
-        const dot = document.getElementById('discord-status-dot');
-        dot.className = `absolute -bottom-1 -right-1 w-3.5 h-3.5 rounded-full border-2 border-rl-navy ${statusColors[data.discord_status] || 'bg-slate-500'}`;
-
         const statusLabels = {
           online: 'Online',
           idle: 'Idle',
           dnd: 'Do Not Disturb',
           offline: 'Offline'
         };
-        document.getElementById('discord-status-text').textContent = statusLabels[data.discord_status] || 'Offline';
+        document.getElementById('discord-status-dot').className =
+          `absolute -bottom-1 -right-1 w-3.5 h-3.5 rounded-full border-2 border-rl-navy ${statusColors[data.discord_status] || 'bg-slate-500'}`;
+        document.getElementById('discord-status-text').textContent =
+          statusLabels[data.discord_status] || 'Offline';
 
-        if (data.activities && data.activities.length > 0) {
-          const act = data.activities.find(a => a.type !== 4) || data.activities[0];
-          document.getElementById('discord-activity').textContent = act.state || act.name;
+        // 4. Activity (Spotify, Playing a Game, or Custom Status)
+        const activityEl = document.getElementById('discord-activity');
+        if (data.listening_to_spotify && data.spotify) {
+          activityEl.textContent = `Listening to ${data.spotify.song} — ${data.spotify.artist}`;
+        } else if (data.activities && data.activities.length > 0) {
+          const game = data.activities.find(a => a.type === 0);
+          const custom = data.activities.find(a => a.type === 4);
+          if (game) {
+            activityEl.textContent = `Playing ${game.name}${game.details ? ` (${game.details})` : ''}`;
+          } else if (custom && custom.state) {
+            activityEl.textContent = custom.state;
+          } else {
+            activityEl.textContent = 'No active game';
+          }
+        } else {
+          activityEl.textContent = 'No activity';
         }
       } catch (err) {
         console.warn('Lanyard fetch skipped:', err);
       }
     }
     fetchDiscordPresence();
+    setInterval(fetchDiscordPresence, 15000);
 
     /* =========================================================================
        6. ANIMATED SILK RIBBON WAVE BACKGROUND (Polo Navy & Heritage Gold)
@@ -535,7 +550,6 @@
         ctx.beginPath();
         const progress = i / ribbonCount;
 
-        // Alternate subtle heritage gold and deep navy-blue silk strands
         if (i % 3 === 0) {
           ctx.strokeStyle = `rgba(197, 160, 89, ${0.03 + progress * 0.045})`; // Heritage Gold
         } else {
