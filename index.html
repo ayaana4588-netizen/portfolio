@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ayaan — Developer & Community Architect</title>
+
+  <!-- Google Fonts: Heritage Serif/Script + Clean Geometric Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN (Zero build step needed for GitHub Pages) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            rl: {
+              bg: '#050912',        // Deepest midnight obsidian
+              navy: '#0a1324',      // Polo Ralph Lauren dark navy
+              card: '#0e192e',      // Elevated card navy
+              border: '#1c2d4d',    // Crisp navy border
+              gold: '#c5a059',      // Heritage brass/gold
+              goldLight: '#e0c285', // Soft champagne gold
+              crimson: '#8b1e24',   // Polo crest burgundy/crimson
+              muted: '#8b9bb4'      // Slate silver body text
+            }
+          },
+          fontFamily: {
+            script: ['"Great Vibes"', 'cursive'],
+            serif: ['"Playfair Display"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #050912;
+      color: #f4f6fa;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Subtle Ralph Lauren Crest / Pinstripe Glow */
+    .heritage-glow {
+      background: radial-gradient(circle at 80% 15%, rgba(197, 160, 89, 0.08) 0%, transparent 45%),
+                  radial-gradient(circle at 15% 85%, rgba(139, 30, 36, 0.09) 0%, transparent 45%),
+                  radial-gradient(circle at 50% 50%, #081020 0%, #050912 100%);
+    }
+
+    /* Smooth View Transitions */
+    .view-panel {
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  filter 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .view-hidden {
+      opacity: 0;
+      transform: translateY(10px);
+      filter: blur(6px);
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+    }
+
+    .view-active {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+      position: relative;
+    }
+
+    /* Blinking Typewriter Cursor */
+    .cursor-blink {
+      display: inline-block;
+      width: 2px;
+      height: 1.1em;
+      background-color: #c5a059;
+      margin-left: 3px;
+      vertical-align: middle;
+      animation: blink 1s step-end infinite;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #050912;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1c2d4d;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #c5a059;
+    }
+  </style>
+</head>
+<body class="heritage-glow selection:bg-rl-gold/30 selection:text-rl-goldLight">
+
+  <!-- Animated Silk Wave Canvas Background -->
+  <canvas id="wave-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+  <!-- Main Container -->
+  <div class="relative z-10 max-w-4xl mx-auto px-6 sm:px-10 py-10 sm:py-14 min-h-screen flex flex-col justify-between">
+
+    <!-- Top Navigation Bar -->
+    <header class="flex items-center justify-between gap-4">
+      <div class="flex items-center gap-6 sm:gap-8">
+        <!-- Cursive Heritage Signature Logo -->
+        <button onclick="switchTab('home')" class="group text-left focus:outline-none">
+          <span class="font-script text-4xl sm:text-5xl text-white group-hover:text-rl-goldLight transition-colors duration-300 tracking-wide drop-shadow-[0_2px_12px_rgba(197,160,89,0.25)]">
+            Ayaan
+          </span>
+        </button>
+
+        <!-- Minimal Pill Navigation -->
+        <nav class="flex items-center gap-1.5 bg-rl-navy/80 border border-rl-border/80 backdrop-blur-md px-2 py-1.5 rounded-full">
+          <button id="nav-home" onclick="switchTab('home')"
+            class="px-3.5 py-1 rounded-full text-xs sm:text-sm font-medium transition-all duration-300 bg-rl-gold/15 text-rl-goldLight border border-rl-gold/40">
+            overview
+          </button>
+          <button id="nav-highlights" onclick="switchTab('highlights')"
+            class="px-3.5 py-1 rounded-full text-xs sm:text-sm font-medium transition-all duration-300 text-rl-muted hover:text-white border border-transparent">
+            highlights
+          </button>
+        </nav>
+      </div>
+
+      <!-- Live America/New_York Clock (Top Right) -->
+      <div class="text-right select-none">
+        <div class="flex items-center justify-end gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-rl-gold animate-pulse"></span>
+          <span id="ny-time" class="text-sm sm:text-base font-semibold text-white tracking-tight tabular-nums">
+            --:-- --
+          </span>
+        </div>
+        <p id="ny-offset" class="text-[11px] sm:text-xs text-rl-muted mt-0.5">
+          America/New_York
+        </p>
+      </div>
+    </header>
+
+    <!-- Main Dynamic Content Wrapper -->
+    <main class="relative my-12 sm:my-16 flex-1 flex items-center">
+
+      <!-- ==================== VIEW 1: OVERVIEW (HOME) ==================== -->
+      <section id="view-home" class="view-panel view-active w-full space-y-8">
+
+        <!-- Intro Subtitle -->
+        <p class="text-sm sm:text-base text-rl-muted leading-relaxed max-w-2xl">
+          Get to know more about me, the communities I lead, and the systems I build. From custom Discord infrastructure and automation to web architecture and hardware tinkering, take a look around.
+        </p>
+
+        <!-- Hero Headline -->
+        <div class="space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rl-crimson/20 border border-rl-crimson/50 text-xs font-medium text-red-200 tracking-wide uppercase">
+            <span class="w-1.5 h-1.5 rounded-full bg-red-400"></span>
+            New York &bull; Est. 2026
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-6xl font-bold tracking-tight text-white">
+            Hi, I’m <span class="text-rl-gold">Ayaan!</span>
+          </h1>
+
+          <!-- Typewriter Bio Paragraph -->
+          <p class="text-sm sm:text-base text-rl-muted leading-relaxed max-w-2xl min-h-[5.5rem]">
+            <span id="typewriter-text"></span><span class="cursor-blink"></span>
+          </p>
+        </div>
+
+        <!-- CTA Link -->
+        <div class="pt-1 flex flex-wrap items-center gap-4">
+          <p class="text-sm text-rl-muted">
+            Looking for custom bot infrastructure or want to check out my work?
+            <button onclick="switchTab('highlights')" class="text-rl-goldLight hover:text-white underline decoration-rl-gold/60 underline-offset-4 font-medium transition-colors ml-1">
+              Explore Highlights &rarr;
+            </button>
+          </p>
+        </div>
+
+        <!-- Discord Live Presence Card (Lanyard API) -->
+        <div class="pt-2">
+          <a href="https://discord.gg/xh6kHCYDXE" target="_blank" rel="noopener noreferrer"
+             class="group inline-flex items-center gap-4 bg-rl-navy/90 hover:bg-rl-card border border-rl-border hover:border-rl-gold/50 backdrop-blur-md rounded-2xl p-3.5 pr-6 transition-all duration-300 shadow-[0_8px_30px_rgba(0,0,0,0.45)] max-w-sm w-full">
+            
+            <!-- Avatar + Status Indicator -->
+            <div class="relative shrink-0">
+              <img id="discord-avatar"
+                   src="gvro-logo.jpg"
+                   onerror="this.src='https://cdn.discordapp.com/embed/avatars/0.png'"
+                   alt="Discord Avatar"
+                   class="w-12 h-12 rounded-xl object-cover border border-rl-gold/30" />
+              <span id="discord-status-dot"
+                    class="absolute -bottom-1 -right-1 w-3.5 h-3.5 rounded-full bg-emerald-500 border-2 border-rl-navy"></span>
+            </div>
+
+            <!-- User Info & Activity -->
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-2">
+                <span id="discord-username" class="text-sm font-semibold text-white truncate">Bold</span>
+                <span class="text-[10px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded bg-rl-gold/15 text-rl-gold border border-rl-gold/30">
+                  DEV
+                </span>
+              </div>
+              <p id="discord-status-text" class="text-xs text-rl-muted truncate mt-0.5">
+                Online &bull; Building systems
+              </p>
+              <p id="discord-activity" class="text-[11px] text-rl-goldLight/80 truncate mt-0.5">
+                Greenville Roleplay Operation
+              </p>
+            </div>
+          </a>
+        </div>
+
+      </section>
+
+      <!-- ==================== VIEW 2: HIGHLIGHTS ==================== -->
+      <section id="view-highlights" class="view-panel view-hidden w-full space-y-8">
+
+        <!-- Header -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <h2 class="font-serif text-4xl sm:text-5xl font-bold text-white tracking-tight">
+              Highlights
+            </h2>
+            <span class="text-xs uppercase tracking-widest text-rl-gold border border-rl-gold/30 bg-rl-gold/10 px-3 py-1 rounded-full">
+              Featured Projects &amp; Tech
+            </span>
+          </div>
+          <p class="text-sm sm:text-base text-rl-muted leading-relaxed max-w-2xl">
+            Key communities I manage, custom self-hosted infrastructure, and technical projects I engineer across web, automation, and hardware.
+          </p>
+        </div>
+
+        <!-- Featured Spotlight Card: Greenville Roleplay Operation -->
+        <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-rl-card via-rl-navy to-[#070d19] border border-rl-gold/40 p-5 sm:p-6 shadow-[0_12px_40px_rgba(0,0,0,0.5)]">
+          <!-- Subtle Crimson & Gold Corner Accent -->
+          <div class="absolute top-0 right-0 w-40 h-40 bg-rl-crimson/15 blur-3xl pointer-events-none"></div>
+
+          <div class="relative flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+            <div class="flex items-start sm:items-center gap-4">
+              <img src="gvro-logo.jpg"
+                   onerror="this.style.display='none'"
+                   alt="Greenville Roleplay Operation Logo"
+                   class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border-2 border-rl-gold/50 shadow-lg shrink-0" />
+              
+              <div class="space-y-1.5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-rl-crimson/30 text-red-200 border border-rl-crimson/60">
+                    Featured Community
+                  </span>
+                  <span class="text-xs text-rl-gold">Roblox Greenville RP</span>
+                </div>
+                <h3 class="text-xl sm:text-2xl font-bold text-white tracking-tight">
+                  Greenville Roleplay Operation
+                </h3>
+                <p class="text-xs sm:text-sm text-rl-muted max-w-xl leading-relaxed">
+                  Structured Roblox Greenville roleplay community featuring organized patrol operations, custom Discord bot utilities, staff systems, and active seasonal events.
+                </p>
+              </div>
+            </div>
+
+            <a href="https://discord.gg/xh6kHCYDXE" target="_blank" rel="noopener noreferrer"
+               class="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-rl-gold hover:bg-rl-goldLight text-[#050912] font-semibold text-sm transition-all duration-200 shadow-[0_4px_20px_rgba(197,160,89,0.3)]">
+              <span>Join Discord</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Categorized Highlights Grid (Matching the reference layout) -->
+        <div class="divide-y divide-rl-border/60 border-t border-b border-rl-border/60">
+
+          <!-- Row 1: Bot Infrastructure -->
+          <div class="py-4 grid grid-cols-1 md:grid-cols-[200px_1fr] gap-3 items-start">
+            <span class="text-xs sm:text-sm font-medium text-rl-gold tracking-wide lowercase">
+              bot &amp; cloud infra
+            </span>
+            <div class="flex flex-wrap gap-2">
+              <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-rl-navy/90 border border-rl-border text-xs sm:text-sm text-gray-200">
+                <span class="w-2 h-2 rounded-full bg-rl-crimson"></span> Self-Hosted Red-DiscordBot
+              </span>
+              <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-rl-navy/90 border border-rl-border text-xs sm:text-sm text-gray-200">
+                <span class="w-2 h-2 rounded-full bg-rl-gold"></span> Open Ticket Multi-Instance
+              </span>
+              <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-rl-navy/90 border border-rl-border text-xs sm:text-sm text-gray-200">
+                <span class="w-2 h-2 rounded-full bg-sky-400"></span> Cloudflare DNS &amp; Zero-Trust
+              </span>
+            </div>
+          </div>
+
+          <!-- Row 2: Automation & Dev -->
+          <div class="py-4 grid grid-cols-1 md:grid-cols-[200px_1fr] gap-3 items-start">
+            <span class="text-xs sm:text-sm font-medium text-rl-gold tracking-wide lowercase">
+              systems &amp; automation
+            </span>
+            <div class="flex flex-wrap gap-2">
+              <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-rl-navy/90 border border-rl-border text-xs sm:text-sm text-gray-200">
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span> GitHub Actions Cron Pipelines
+              </span>
+              <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-rl-navy/90 border border-rl-border text-xs sm:text-sm text-gray-200">
+                <span class="w-2 h-2 rounded-full bg-amber-400"></span> Python &amp; Node.js Scripting
+              </span>
+              <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-rl-navy/90 border border-rl-border text-xs sm:text-sm text-gray-200">
+                <span class="w-2 h-2 rounded-full bg-indigo-400"></span> Webhook Alert Architecture
+              </span>
+            </div>
+          </div>
+
+          <!-- Row 3: Hardware & Labs -->
+          <div class="py-4 grid grid-cols-1 md:grid-cols-[200px_1fr] gap-3 items-start">
+            <span class="text-xs sm:text-sm font-medium text-rl-gold tracking-wide lowercase">
+              hardware &amp; labs
+            </span>
+            <div class="flex flex-wrap gap-2">
+              <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-rl-navy/90 border border-rl-border text-xs sm:text-sm text-gray-200">
+                <span class="w-2 h-2 rounded-full bg-rl-gold"></span> 13.56 MHz NFC / RFID Research
+              </span>
+              <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-rl-navy/90 border border-rl-border text-xs sm:text-sm text-gray-200">
+                <span class="w-2 h-2 rounded-full bg-rl-crimson"></span> Android ADB &amp; Linux Termux
+              </span>
+              <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-rl-navy/90 border border-rl-border text-xs sm:text-sm text-gray-200">
+                <span class="w-2 h-2 rounded-full bg-teal-400"></span> Custom Domain &amp; Email Auth (SPF/DKIM)
+              </span>
+            </div>
+          </div>
+
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- Subtle Heritage Footer -->
+    <footer class="pt-6 border-t border-rl-border/40 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-rl-muted">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rotate-45 bg-rl-gold inline-block"></span>
+        <span>Crafted in New York &bull; Navy &amp; Heritage Gold Edition</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="https://discord.gg/xh6kHCYDXE" target="_blank" rel="noopener noreferrer" class="hover:text-rl-goldLight transition-colors">
+          GVRO Discord
+        </a>
+        <span>&bull;</span>
+        <button onclick="switchTab(currentTab === 'home' ? 'highlights' : 'home')" class="hover:text-rl-goldLight transition-colors">
+          Switch View
+        </button>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Interactive Scripts -->
+  <script>
+    /* =========================================================================
+       1. CONFIGURATION (Customize your Discord ID & Bio here)
+       ========================================================================= */
+    const CONFIG = {
+      // Optional: Put your Discord User ID here & join discord.gg/lanyard for live status
+      discordUserId: "", 
+      timeZone: "America/New_York",
+      bioText: "Hey, I'm Ayaan! I specialize in building modern web experiences, self-hosting custom Discord bots, and managing communities like Greenville Roleplay Operation. From automation pipelines and cloud DNS to hardware tinkering, I enjoy turning ideas into reliable systems."
+    };
+
+    /* =========================================================================
+       2. TAB / VIEW SWITCHER (Smooth Blur & Fade Transition)
+       ========================================================================= */
+    let currentTab = 'home';
+
+    function switchTab(tab) {
+      if (tab === currentTab) return;
+      currentTab = tab;
+
+      const homeView = document.getElementById('view-home');
+      const highlightsView = document.getElementById('view-highlights');
+      const navHome = document.getElementById('nav-home');
+      const navHighlights = document.getElementById('nav-highlights');
+
+      const activeClasses = ['bg-rl-gold/15', 'text-rl-goldLight', 'border-rl-gold/40'];
+      const inactiveClasses = ['text-rl-muted', 'hover:text-white', 'border-transparent'];
+
+      if (tab === 'home') {
+        highlightsView.classList.replace('view-active', 'view-hidden');
+        homeView.classList.replace('view-hidden', 'view-active');
+
+        navHome.classList.add(...activeClasses);
+        navHome.classList.remove(...inactiveClasses);
+        navHighlights.classList.remove(...activeClasses);
+        navHighlights.classList.add(...inactiveClasses);
+      } else {
+        homeView.classList.replace('view-active', 'view-hidden');
+        highlightsView.classList.replace('view-hidden', 'view-active');
+
+        navHighlights.classList.add(...activeClasses);
+        navHighlights.classList.remove(...inactiveClasses);
+        navHome.classList.remove(...activeClasses);
+        navHome.classList.add(...inactiveClasses);
+      }
+    }
+
+    /* =========================================================================
+       3. LIVE AMERICA/NEW_YORK TIME & VISITOR OFFSET
+       ========================================================================= */
+    function updateNewYorkClock() {
+      const now = new Date();
+
+      // Format exact time in America/New_York
+      const formatter = new Intl.DateTimeFormat('en-US', {
+        timeZone: CONFIG.timeZone,
+        hour: 'numeric',
+        minute: '2-digit',
+        hour12: true
+      });
+      document.getElementById('ny-time').textContent = formatter.format(now).toLowerCase();
+
+      // Calculate difference between visitor's local time and America/New_York
+      const nyDate = new Date(now.toLocaleString('en-US', { timeZone: CONFIG.timeZone }));
+      const localDate = new Date(now.toLocaleString('en-US'));
+      const diffHours = Math.round((nyDate - localDate) / (1000 * 60 * 60));
+
+      const offsetEl = document.getElementById('ny-offset');
+      if (diffHours === 0) {
+        offsetEl.textContent = "same time as you (EST/EDT)";
+      } else if (diffHours > 0) {
+        offsetEl.textContent = `${diffHours}h ahead of you`;
+      } else {
+        offsetEl.textContent = `${Math.abs(diffHours)}h behind you`;
+      }
+    }
+    updateNewYorkClock();
+    setInterval(updateNewYorkClock, 10000);
+
+    /* =========================================================================
+       4. TYPEWRITER BIO REVEAL
+       ========================================================================= */
+    function runTypewriter() {
+      const target = document.getElementById('typewriter-text');
+      let i = 0;
+      function type() {
+        if (i < CONFIG.bioText.length) {
+          target.textContent += CONFIG.bioText.charAt(i);
+          i++;
+          setTimeout(type, 16);
+        }
+      }
+      setTimeout(type, 250);
+    }
+    runTypewriter();
+
+    /* =========================================================================
+       5. OPTIONAL LIVE DISCORD PRESENCE VIA LANYARD API
+       ========================================================================= */
+    async function fetchDiscordPresence() {
+      if (!CONFIG.discordUserId) return;
+      try {
+        const res = await fetch(`https://api.lanyard.rest/v1/users/${CONFIG.discordUserId}`);
+        const json = await res.json();
+        if (!json.success) return;
+
+        const data = json.data;
+        const user = data.discord_user;
+
+        if (user.avatar) {
+          document.getElementById('discord-avatar').src =
+            `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.png?size=128`;
+        }
+        document.getElementById('discord-username').textContent = user.global_name || user.username;
+
+        const statusColors = {
+          online: 'bg-emerald-500',
+          idle: 'bg-amber-400',
+          dnd: 'bg-rose-500',
+          offline: 'bg-slate-500'
+        };
+        const dot = document.getElementById('discord-status-dot');
+        dot.className = `absolute -bottom-1 -right-1 w-3.5 h-3.5 rounded-full border-2 border-rl-navy ${statusColors[data.discord_status] || 'bg-slate-500'}`;
+
+        const statusLabels = {
+          online: 'Online',
+          idle: 'Idle',
+          dnd: 'Do Not Disturb',
+          offline: 'Offline'
+        };
+        document.getElementById('discord-status-text').textContent = statusLabels[data.discord_status] || 'Offline';
+
+        if (data.activities && data.activities.length > 0) {
+          const act = data.activities.find(a => a.type !== 4) || data.activities[0];
+          document.getElementById('discord-activity').textContent = act.state || act.name;
+        }
+      } catch (err) {
+        console.warn('Lanyard fetch skipped:', err);
+      }
+    }
+    fetchDiscordPresence();
+
+    /* =========================================================================
+       6. ANIMATED SILK RIBBON WAVE BACKGROUND (Polo Navy & Heritage Gold)
+       ========================================================================= */
+    const canvas = document.getElementById('wave-canvas');
+    const ctx = canvas.getContext('2d');
+    let width, height, tick = 0;
+
+    function resizeCanvas() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function drawWaves() {
+      ctx.clearRect(0, 0, width, height);
+      tick += 0.0045;
+
+      const ribbonCount = 14;
+      for (let i = 0; i < ribbonCount; i++) {
+        ctx.beginPath();
+        const progress = i / ribbonCount;
+
+        // Alternate subtle heritage gold and deep navy-blue silk strands
+        if (i % 3 === 0) {
+          ctx.strokeStyle = `rgba(197, 160, 89, ${0.03 + progress * 0.045})`; // Heritage Gold
+        } else {
+          ctx.strokeStyle = `rgba(56, 97, 168, ${0.04 + progress * 0.05})`;  // Royal Navy Silk
+        }
+        ctx.lineWidth = 1.1;
+
+        for (let x = 0; x <= width + 40; x += 25) {
+          const normX = x / width;
+          const wave1 = Math.sin(normX * 3.2 + tick + i * 0.14) * (height * 0.11);
+          const wave2 = Math.cos(normX * 2.1 - tick * 0.7 + i * 0.08) * (height * 0.06);
+          const y = height * 0.56 + wave1 + wave2 + (i - ribbonCount / 2) * 7;
+
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+
+      requestAnimationFrame(drawWaves);
+    }
+    drawWaves();
+  </script>
+</body>
+</html>
