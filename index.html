@@ -48,7 +48,7 @@
       min-height: 100vh;
     }
 
-    /* Subtle Dot Matrix / Ambient Vignette like fourmiles.xyz */
+    /* Subtle Dot Matrix Background */
     .ambient-bg {
       background-color: #0a0a0a;
       background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px);
@@ -96,7 +96,7 @@
   <!-- Subtle Animated Monochrome Wave Canvas -->
   <canvas id="wave-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
 
-  <!-- Main Centered Column (Matches fourmiles.xyz proportions) -->
+  <!-- Main Centered Column -->
   <div class="relative z-10 max-w-2xl mx-auto px-6 pt-14 sm:pt-20 pb-32 min-h-screen flex flex-col">
 
     <!-- Top Header Block -->
@@ -110,18 +110,10 @@
         </button>
       </div>
 
-      <!-- Sub-header Row: Social Icons (Left) + Live Clock (Right) -->
+      <!-- Sub-header Row: Discord & Email Icons (Left) + Live Clock (Right) -->
       <div class="flex items-center justify-between">
-        <!-- Minimal Monochrome Icons -->
+        <!-- Minimal Monochrome Icons (Discord & Email only) -->
         <div class="flex items-center gap-3.5 text-fm-muted">
-          <!-- GitHub Icon -->
-          <a href="https://github.com/ayaana4588-netizen" target="_blank" rel="noopener noreferrer"
-             aria-label="GitHub" class="hover:text-white transition-colors">
-            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-              <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
-            </svg>
-          </a>
-
           <!-- Discord Icon -->
           <a href="https://discord.com/users/472580848089169931" target="_blank" rel="noopener noreferrer"
              aria-label="Discord Profile" class="hover:text-white transition-colors">
@@ -149,37 +141,32 @@
           </div>
         </div>
       </div>
-
-      <!-- Subtle Intro Line (Matches fourmiles.xyz) -->
-      <p class="text-xs sm:text-sm text-fm-muted leading-relaxed">
-        a bit more about me — and how to get in touch. feel free to reach out to talk software, custom Discord bots, or just say what's up.
-      </p>
     </header>
 
     <!-- Main Dynamic Views -->
     <main class="relative mt-10 flex-1">
 
-      <!-- ==================== VIEW 1: OVERVIEW (MORE ABOUT ME) ==================== -->
+      <!-- ==================== VIEW 1: OVERVIEW ==================== -->
       <section id="view-home" class="view-panel view-active space-y-6">
 
         <h1 class="text-xl sm:text-2xl font-bold text-white tracking-tight">
-          more about me
+          Hi there, I'm Ayaan!
         </h1>
 
-        <!-- Bio Paragraph with Inline Live Real-Time Decimal Age -->
+        <!-- Rephrased Bio Paragraph with Inline Live Real-Time Decimal Age -->
         <p class="text-xs sm:text-sm text-fm-muted leading-relaxed">
-          i'm <span id="live-decimal-age" class="text-white font-semibold tabular-nums">14.805482910</span> years old. i spend most of my time building websites, self-hosting custom Discord bots, and running communities like <button onclick="switchTab('highlights')" class="text-white font-medium hover:underline underline-offset-4">Greenville Roleplay Operation</button>. whether i'm messing around with automation, cloud DNS, or random hardware projects, i just like building cool stuff that actually works.
+          currently <span id="live-decimal-age" class="text-white font-semibold tabular-nums">14.805482910</span> years old and based in New York. I spend my free time coding web projects, self-hosting custom Discord bots, and leading <button onclick="switchTab('gvro')" class="text-white font-medium hover:underline underline-offset-4">Greenville Roleplay Operation</button>. Outside of community management, I'm usually experimenting with cloud infrastructure, automation scripts, and random hardware setups.
         </p>
 
-        <!-- Contact Line -->
+        <!-- Rephrased Contact Line -->
         <p class="text-xs sm:text-sm text-fm-muted leading-relaxed">
-          you can reach out to me at
+          want to collaborate or chat? drop me an email at
           <a href="mailto:hello@ahmedlabs.xyz" class="text-white font-semibold hover:underline underline-offset-4">hello@ahmedlabs.xyz</a>
-          — or
-          <a href="https://discord.com/users/472580848089169931" target="_blank" rel="noopener noreferrer" class="text-white font-semibold hover:underline underline-offset-4">direct message me on Discord</a>.
+          or
+          <a href="https://discord.com/users/472580848089169931" target="_blank" rel="noopener noreferrer" class="text-white font-semibold hover:underline underline-offset-4">message me on Discord</a>.
         </p>
 
-        <!-- Compact Discord Presence Card (Matches fourmiles.xyz card style) -->
+        <!-- Compact Discord Presence Card -->
         <div class="pt-1">
           <a href="https://discord.com/users/472580848089169931" target="_blank" rel="noopener noreferrer"
              class="group inline-flex items-center gap-3.5 bg-fm-card hover:bg-fm-cardHover border border-fm-border hover:border-neutral-700 rounded-xl p-3 pr-5 transition-all duration-200 max-w-xs w-full">
@@ -207,10 +194,10 @@
           </a>
         </div>
 
-        <!-- Bottom Closing Line (Matches fourmiles.xyz) -->
+        <!-- Rephrased Closing Line -->
         <p class="text-xs sm:text-sm text-fm-muted leading-relaxed pt-2">
-          i'm planning on adding more to this, once i get an idea, i'll likely implement it here or on a subdomain. got any ideas? shoot me a
-          <a href="https://discord.com/users/472580848089169931" target="_blank" rel="noopener noreferrer" class="text-white font-semibold hover:underline underline-offset-4">dm</a>!
+          always working on new side projects and rolling out updates across my subdomains. got something cool in mind? send me a
+          <a href="https://discord.com/users/472580848089169931" target="_blank" rel="noopener noreferrer" class="text-white font-semibold hover:underline underline-offset-4">dm</a>.
         </p>
 
       </section>
@@ -222,38 +209,12 @@
           <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">
             highlights
           </h2>
-          <span class="text-[11px] text-fm-dim">projects &amp; infra</span>
+          <span class="text-[11px] text-fm-dim">skills &amp; stack</span>
         </div>
 
-        <!-- Featured Community Card: Greenville Roleplay Operation -->
-        <div class="rounded-xl bg-fm-card border border-fm-border p-4 sm:p-5 space-y-3">
-          <div class="flex items-center justify-between gap-4">
-            <div class="flex items-center gap-3.5">
-              <img src="gvro-logo.jpg"
-                   onerror="this.style.display='none'"
-                   alt="GVRO Logo"
-                   class="w-12 h-12 rounded-xl object-cover border border-white/15 shrink-0" />
-              <div>
-                <div class="flex items-center gap-2">
-                  <h3 class="text-sm sm:text-base font-semibold text-white">
-                    Greenville Roleplay Operation
-                  </h3>
-                  <span class="text-[10px] px-2 py-0.5 rounded-full bg-white/10 text-neutral-300">
-                    Community
-                  </span>
-                </div>
-                <p class="text-xs text-fm-muted mt-0.5">
-                  Roblox Greenville roleplay operations, custom Discord bot utilities &amp; events.
-                </p>
-              </div>
-            </div>
-
-            <a href="https://discord.gg/xh6kHCYDXE" target="_blank" rel="noopener noreferrer"
-               class="shrink-0 px-3.5 py-1.5 rounded-lg bg-white hover:bg-neutral-200 text-black text-xs font-semibold transition-colors">
-              Join
-            </a>
-          </div>
-        </div>
+        <p class="text-xs sm:text-sm text-fm-muted leading-relaxed">
+          an overview of the bots, cloud infrastructure, automation pipelines, and hardware tools I work with.
+        </p>
 
         <!-- Clean Categorized Rows -->
         <div class="divide-y divide-fm-border border-t border-b border-fm-border text-xs sm:text-sm">
@@ -289,30 +250,77 @@
 
       </section>
 
+      <!-- ==================== VIEW 3: GVRO (THIRD PAGE) ==================== -->
+      <section id="view-gvro" class="view-panel view-hidden space-y-6">
+
+        <p class="text-xs sm:text-sm text-fm-muted leading-relaxed">
+          building structured roleplay sessions and custom Discord infrastructure for active Roblox Greenville communities.
+        </p>
+
+        <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">
+          featured community
+        </h2>
+
+        <!-- Novex Systems Style Card for Greenville Roleplay Operation -->
+        <a href="https://discord.gg/xh6kHCYDXE" target="_blank" rel="noopener noreferrer"
+           class="block rounded-2xl bg-fm-card hover:bg-fm-cardHover border border-fm-border hover:border-neutral-700 p-5 sm:p-6 transition-all duration-200 space-y-4">
+          
+          <!-- Top Row: Logo + Title/Role (Left) & Date Pill (Right) -->
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex items-center gap-3.5">
+              <img src="gvro-logo.jpg"
+                   onerror="this.style.display='none'"
+                   alt="Greenville Roleplay Operation"
+                   class="w-11 h-11 rounded-xl object-cover border border-white/15 shrink-0" />
+              <div>
+                <h3 class="text-sm sm:text-base font-semibold text-white">
+                  Greenville Roleplay Operation
+                </h3>
+                <p class="text-xs text-fm-dim mt-0.5">
+                  Leadership &amp; Bot Infrastructure
+                </p>
+              </div>
+            </div>
+
+            <!-- Date Pill Badge -->
+            <span class="shrink-0 px-3 py-1 rounded-full bg-[#1a1a1a] border border-[#2a2a2a] text-[11px] font-medium text-fm-muted tabular-nums">
+              2026 &mdash; Now
+            </span>
+          </div>
+
+          <!-- Description matching Novex Systems card typography -->
+          <p class="text-xs sm:text-sm text-fm-muted leading-relaxed">
+            organizing structured <span class="text-white font-semibold">Roblox Greenville</span> patrol sessions, custom <span class="text-white font-semibold">Discord bot</span> utilities, automated moderation, and seasonal community events. click to join via <span class="text-white font-semibold underline decoration-white/30 underline-offset-4">discord.gg/xh6kHCYDXE</span>.
+          </p>
+
+        </a>
+
+      </section>
+
     </main>
 
   </div>
 
-  <!-- Floating Bottom Pill Dock (Exact fourmiles.xyz style) -->
+  <!-- Floating Bottom Pill Dock (No terminal icon; 3 tabs + live views) -->
   <div class="fixed bottom-6 left-1/2 -translate-x-1/2 z-30 w-max max-w-[92vw]">
     <nav class="flex items-center gap-1 bg-[#141414]/90 border border-[#262626] backdrop-blur-xl px-2 py-1.5 rounded-2xl shadow-[0_10px_35px_rgba(0,0,0,0.85)] text-xs">
       
-      <!-- Terminal Prompt Icon Button -->
-      <button onclick="switchTab('home')" title="Home"
-        class="px-2.5 py-1.5 rounded-xl text-fm-muted hover:text-white hover:bg-white/5 transition-colors font-mono font-bold">
-        &gt;_
-      </button>
-
-      <!-- Overview Tab -->
+      <!-- Tab 1: Overview -->
       <button id="nav-home" onclick="switchTab('home')"
         class="px-3 py-1.5 rounded-xl font-medium transition-all bg-[#242424] text-white">
         overview
       </button>
 
-      <!-- Highlights Tab -->
+      <!-- Tab 2: Highlights -->
       <button id="nav-highlights" onclick="switchTab('highlights')"
         class="px-3 py-1.5 rounded-xl font-medium transition-all text-fm-muted hover:text-white">
         highlights
+      </button>
+
+      <!-- Tab 3: GVRO -->
+      <button id="nav-gvro" onclick="switchTab('gvro')"
+        class="px-3 py-1.5 rounded-xl font-medium transition-all text-fm-muted hover:text-white">
+        gvro
       </button>
 
       <!-- Live View Counter Pill inside Dock -->
@@ -334,10 +342,7 @@
     const CONFIG = {
       discordUserId: "472580848089169931",
       timeZone: "America/New_York",
-      baseViews: 1492,
-      // Unique namespace & key for reliable hit counting
-      counterUrl: "https://api.countapi.xyz/hit/ayaana4588-netizen.github.io/visits",
-      counterGetUrl: "https://api.countapi.xyz/get/ayaana4588-netizen.github.io/visits"
+      baseViews: 1492
     };
 
     function updateDecimalAge() {
@@ -348,7 +353,7 @@
     updateDecimalAge();
 
     /* =========================================================================
-       2. BOTTOM DOCK TAB SWITCHER
+       2. BOTTOM DOCK 3-PAGE TAB SWITCHER
        ========================================================================= */
     let currentTab = 'home';
 
@@ -356,24 +361,22 @@
       if (tab === currentTab) return;
       currentTab = tab;
 
-      const homeView = document.getElementById('view-home');
-      const highlightsView = document.getElementById('view-highlights');
-      const navHome = document.getElementById('nav-home');
-      const navHighlights = document.getElementById('nav-highlights');
+      const tabs = ['home', 'highlights', 'gvro'];
+      const activeNavClass = "px-3 py-1.5 rounded-xl font-medium transition-all bg-[#242424] text-white";
+      const inactiveNavClass = "px-3 py-1.5 rounded-xl font-medium transition-all text-fm-muted hover:text-white";
 
-      if (tab === 'home') {
-        highlightsView.classList.replace('view-active', 'view-hidden');
-        homeView.classList.replace('view-hidden', 'view-active');
+      tabs.forEach(t => {
+        const viewEl = document.getElementById(`view-${t}`);
+        const navEl = document.getElementById(`nav-${t}`);
 
-        navHome.className = "px-3 py-1.5 rounded-xl font-medium transition-all bg-[#242424] text-white";
-        navHighlights.className = "px-3 py-1.5 rounded-xl font-medium transition-all text-fm-muted hover:text-white";
-      } else {
-        homeView.classList.replace('view-active', 'view-hidden');
-        highlightsView.classList.replace('view-hidden', 'view-active');
-
-        navHighlights.className = "px-3 py-1.5 rounded-xl font-medium transition-all bg-[#242424] text-white";
-        navHome.className = "px-3 py-1.5 rounded-xl font-medium transition-all text-fm-muted hover:text-white";
-      }
+        if (t === tab) {
+          viewEl.classList.replace('view-hidden', 'view-active');
+          navEl.className = activeNavClass;
+        } else {
+          viewEl.classList.replace('view-active', 'view-hidden');
+          navEl.className = inactiveNavClass;
+        }
+      });
     }
 
     /* =========================================================================
@@ -425,7 +428,6 @@
             `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.${ext}?size=128`;
         }
 
-        // Display Name + Custom Status inline like "miles (i don't have a ps server)"
         const customStatus = data.activities ? data.activities.find(a => a.type === 4) : null;
         const baseName = user.global_name || user.username;
         document.getElementById('discord-username').textContent =
@@ -468,28 +470,26 @@
     setInterval(fetchDiscordPresence, 15000);
 
     /* =========================================================================
-       5. FIXED LIVE VIEW COUNTER (Starts at 1,492 + Multi-API Fallback)
+       5. LIVE VIEW COUNTER (Starts at 1,492 + increments once per session)
        ========================================================================= */
     async function updateViewCounter() {
       const countEl = document.getElementById('view-count');
-      const sessionKey = 'ayaan_viewed_v2';
-      const localFallbackKey = 'ayaan_local_views_v2';
+      const sessionKey = 'ayaan_viewed_v3';
+      const localFallbackKey = 'ayaan_local_views_v3';
       const alreadyCounted = sessionStorage.getItem(sessionKey);
 
-      // Immediate fallback display from localStorage if available
       const savedLocal = parseInt(localStorage.getItem(localFallbackKey) || '0', 10);
       if (savedLocal > 0) {
         countEl.textContent = (CONFIG.baseViews + savedLocal).toLocaleString();
       }
 
       try {
-        // Primary counter endpoint
         const primaryUrl = alreadyCounted
           ? 'https://api.counterapi.dev/v1/ahmedlabs-xyz/portfolio-views'
           : 'https://api.counterapi.dev/v1/ahmedlabs-xyz/portfolio-views/up';
 
         const res = await fetch(primaryUrl, { cache: 'no-store' });
-        if (!res.ok) throw new Error('Primary counter failed');
+        if (!res.ok) throw new Error('Counter API error');
         const data = await res.json();
 
         if (typeof data.count === 'number') {
@@ -500,7 +500,6 @@
           return;
         }
       } catch (err) {
-        // Reliable local-session increment fallback if external counter API is unreachable
         let currentLocal = savedLocal;
         if (!alreadyCounted) {
           currentLocal += 1;
