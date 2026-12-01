@@ -256,28 +256,22 @@
            class="group block rounded-2xl bg-fm-card hover:bg-fm-cardHover border border-fm-border hover:border-neutral-600 p-5 sm:p-6 transition-all duration-200 space-y-3.5 cursor-pointer">
           
           <div class="flex items-start justify-between gap-4">
-            <div class="flex items-center gap-3.5">
-              <img src="gvro-logo.jpg"
-                   onerror="this.style.display='none'"
-                   alt="Greenville Roleplay Operation"
-                   class="w-11 h-11 rounded-xl object-cover border border-white/15 shrink-0" />
-              <div>
-                <h3 class="text-sm sm:text-base font-semibold text-white group-hover:text-neutral-100">
-                  Greenville Roleplay Operation
-                </h3>
-                <p class="text-xs text-fm-dim mt-0.5">
-                  Leadership &amp; Bot Infrastructure
-                </p>
-              </div>
+            <div>
+              <h3 class="text-sm sm:text-base font-semibold text-white group-hover:text-neutral-100">
+                Greenville Roleplay Operation
+              </h3>
+              <p class="text-xs text-fm-dim mt-0.5">
+                Leadership
+              </p>
             </div>
 
             <span class="shrink-0 px-3 py-1 rounded-full bg-[#1a1a1a] border border-[#2a2a2a] text-[11px] font-medium text-fm-muted tabular-nums">
-              Active
+              2026 &mdash; Now
             </span>
           </div>
 
           <p class="text-xs sm:text-sm text-fm-muted leading-relaxed">
-            known for hosting <span class="text-white font-semibold">nice, well-organized sessions</span> with structured patrols,  <span class="text-white font-semibold"> </span> and smooth staff moderation.
+            known for hosting <span class="text-white font-semibold">nice, well-organized sessions</span> with structured patrols and smooth staff moderation.
           </p>
 
           <div class="pt-0.5 flex items-center gap-1.5 text-xs font-medium text-white group-hover:translate-x-0.5 transition-transform">
@@ -288,20 +282,21 @@
         </a>
 
         <!-- Card 2: Greenville Roleplay Frontier -->
-        <a href="https://discord.gg/gvrf" target="_blank" rel="noopener noreferrer" 
-              </div>
-              <div>
-                <h3 class="text-sm sm:text-base font-semibold text-white group-hover:text-neutral-100">
-                  Greenville Roleplay Frontier
-                </h3>
-                <p class="text-xs text-fm-dim mt-0.5">
-                  Partnered Community &amp; Sessions
-                </p>
-              </div>
+        <a href="https://discord.gg/gvrf" target="_blank" rel="noopener noreferrer"
+           class="group block rounded-2xl bg-fm-card hover:bg-fm-cardHover border border-fm-border hover:border-neutral-600 p-5 sm:p-6 transition-all duration-200 space-y-3.5 cursor-pointer">
+          
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <h3 class="text-sm sm:text-base font-semibold text-white group-hover:text-neutral-100">
+                Greenville Roleplay Frontier
+              </h3>
+              <p class="text-xs text-fm-dim mt-0.5">
+                Partnered Community &amp; Sessions
+              </p>
             </div>
 
             <span class="shrink-0 px-3 py-1 rounded-full bg-[#1a1a1a] border border-[#2a2a2a] text-[11px] font-medium text-fm-muted tabular-nums">
-              Active
+              2026 &mdash; Now
             </span>
           </div>
 
@@ -490,7 +485,6 @@
           musicTextEl.textContent = `Listening to ${data.spotify.song} — ${data.spotify.artist}`;
           musicContainer.classList.remove('hidden');
         } else if (data.activities && data.activities.length > 0) {
-          // Check for any listening activity (Apple Music, SoundCloud, YouTube Music, etc. -> type 2)
           const listeningAct = data.activities.find(a => a.type === 2);
           const playingAct = data.activities.find(a => a.type === 0);
 
