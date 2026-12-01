@@ -155,7 +155,7 @@
 
         <!-- Rephrased Bio Paragraph with Inline Live Real-Time Decimal Age -->
         <p class="text-xs sm:text-sm text-fm-muted leading-relaxed">
-          currently <span id="live-decimal-age" class="text-white font-semibold tabular-nums">14.805482910</span> years old and based in New York. I spend my free time coding web projects, self-hosting custom Discord bots, and leading <button onclick="switchTab('gvro')" class="text-white font-medium hover:underline underline-offset-4">Greenville Roleplay Operation</button>. Outside of community management, I'm usually experimenting with cloud infrastructure, automation scripts, and random hardware setups.
+          currently <span id="live-decimal-age" class="text-white font-semibold tabular-nums">14.805482910</span> years old and based in New York. I spend my free time coding web projects, self-hosting custom Discord bots, and leading <button onclick="switchTab('communities')" class="text-white font-medium hover:underline underline-offset-4">Greenville Roleplay Operation</button>. Outside of community management, I'm usually experimenting with cloud infrastructure, automation scripts, and random hardware setups.
         </p>
 
         <!-- Rephrased Contact Line -->
@@ -250,8 +250,8 @@
 
       </section>
 
-      <!-- ==================== VIEW 3: COMMUNITIES (GVRO & GVRF) ==================== -->
-      <section id="view-gvro" class="view-panel view-hidden space-y-5">
+      <!-- ==================== VIEW 3: COMMUNITIES ==================== -->
+      <section id="view-communities" class="view-panel view-hidden space-y-5">
 
         <p class="text-xs sm:text-sm text-fm-muted leading-relaxed">
           building structured roleplay sessions and custom Discord infrastructure for active Roblox Greenville communities.
@@ -363,10 +363,10 @@
         highlights
       </button>
 
-      <!-- Tab 3: GVRO -->
-      <button id="nav-gvro" onclick="switchTab('gvro')"
+      <!-- Tab 3: Communities -->
+      <button id="nav-communities" onclick="switchTab('communities')"
         class="px-3 py-1.5 rounded-xl font-medium transition-all text-fm-muted hover:text-white">
-        gvro
+        communities
       </button>
 
       <!-- Live View Counter Pill inside Dock -->
@@ -407,7 +407,7 @@
       if (tab === currentTab) return;
       currentTab = tab;
 
-      const tabs = ['home', 'highlights', 'gvro'];
+      const tabs = ['home', 'highlights', 'communities'];
       const activeNavClass = "px-3 py-1.5 rounded-xl font-medium transition-all bg-[#242424] text-white";
       const inactiveNavClass = "px-3 py-1.5 rounded-xl font-medium transition-all text-fm-muted hover:text-white";
 
